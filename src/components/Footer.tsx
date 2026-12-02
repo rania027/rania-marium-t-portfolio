@@ -1,6 +1,7 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { ArrowUp, MapPin } from 'lucide-react';
+import { ArrowUp, MapPin, Download } from 'lucide-react';
+import { downloadResumePdf } from '../utils/generateResumePdf';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -27,10 +28,20 @@ export const Footer: React.FC = () => {
               Crafting mathematically grounded algorithms, early-warning environmental safeguards, and high-performance web software.
             </p>
             
-            {/* Campus & City Badge (no clock) */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#F7F5EF] border border-[#DCDDD2] font-mono text-[11px] text-[#70736A]">
-              <MapPin className="w-3.5 h-3.5 text-[#35483B]" />
-              <span>Bengaluru, Karnataka, India</span>
+            {/* Campus & City Badge + Resume Download */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#F7F5EF] border border-[#DCDDD2] font-mono text-[11px] text-[#70736A]">
+                <MapPin className="w-3.5 h-3.5 text-[#35483B]" />
+                <span>Bengaluru, Karnataka, India</span>
+              </div>
+              <button
+                type="button"
+                onClick={downloadResumePdf}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#35483B] hover:bg-[#27362C] text-[#F7F5EF] font-mono text-[11px] font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#35483B]/50 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Resume (PDF)</span>
+              </button>
             </div>
           </div>
 

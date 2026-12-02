@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, Linkedin, MapPin, Send, Check, Copy, ArrowUpRight, MessageSquare } from 'lucide-react';
+import { Mail, Linkedin, MapPin, Send, Check, Copy, ArrowUpRight, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { downloadResumePdf } from '../utils/generateResumePdf';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -130,6 +131,18 @@ export const Contact: React.FC = () => {
                 <div className="font-sans text-[11px] text-[#70736A]">
                   REVA University, Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bengaluru, Karnataka 560064, India
                 </div>
+              </div>
+
+              {/* Download Resume */}
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={downloadResumePdf}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#35483B] hover:bg-[#27362C] text-[#F7F5EF] font-mono text-xs uppercase tracking-wider font-semibold transition-colors duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#35483B]/50 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Resume (PDF)</span>
+                </button>
               </div>
             </div>
           </div>
