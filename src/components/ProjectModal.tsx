@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
-import { X, CheckCircle2, Layers, Cpu, Code2, Sparkles, Database, FileText } from 'lucide-react';
+import { X, CheckCircle2, Layers, Sparkles, FileText, ArrowUpRight, Code2 } from 'lucide-react';
 import { Project } from '../types';
 import { GeoVisionDemo } from './ProjectDemos/GeoVisionDemo';
 import { ResumeBuilderDemo } from './ProjectDemos/ResumeBuilderDemo';
 import { TrainTicketDemo } from './ProjectDemos/TrainTicketDemo';
 import { TravelHubDemo } from './ProjectDemos/TravelHubDemo';
 import { PortfolioSpecDemo } from './ProjectDemos/PortfolioSpecDemo';
+import { ScholarSyncDemo } from './ProjectDemos/ScholarSyncDemo';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -43,6 +44,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         return <TravelHubDemo />;
       case 'developer-portfolio':
         return <PortfolioSpecDemo />;
+      case 'scholarsync':
+        return <ScholarSyncDemo screenshots={project.screenshots} />;
       default:
         return null;
     }
@@ -89,17 +92,50 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </p>
           </div>
 
-          {/* Interactive Live Demo Container */}
+          {/* Interactive Live Demo / Screenshots Container */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-wider text-[#35483B] font-semibold flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-[#C58F78]" />
-                <span>Interactive Functional Demonstration</span>
+                <span>
+                  {project.screenshots ? 'Screenshots Gallery & Interface Views' : 'Interactive Functional Demonstration'}
+                </span>
               </span>
-              <span className="text-[10px] font-mono text-[#70736A]">Client-Side Logic Verified</span>
+              <span className="text-[10px] font-mono text-[#70736A]">
+                {project.screenshots ? `${project.screenshots.length} Production Screens` : 'Client-Side Logic Verified'}
+              </span>
             </div>
             {renderDemo()}
           </div>
+
+          {/* External Links Bar (when present) */}
+          {(project.liveUrl || project.repoUrl) && (
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#35483B] hover:bg-[#27362C] text-[#F7F5EF] font-mono text-xs font-medium transition-colors"
+                >
+                  <span>View Live Application</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-[#DCDDD2] bg-[#EEEAE0] hover:bg-[#E7E2D6] hover:border-[#A8B5A0] text-[#292C27] font-mono text-xs font-medium transition-colors"
+                >
+                  <Code2 className="w-3.5 h-3.5 text-[#35483B]" />
+                  <span>View Source Code</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#70736A]" />
+                </a>
+              )}
+            </div>
+          )}
 
           {/* Problem Statement & Architecture */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
@@ -116,13 +152,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <div className="bg-[#EEEAE0] border border-[#DCDDD2] p-4 rounded-md">
               <div className="font-mono text-xs uppercase font-semibold text-[#35483B] mb-1.5 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" />
-                <span>Architectural Overview</span>
+                <span>Project Overview</span>
               </div>
               <p className="text-xs text-[#292C27] leading-relaxed">
                 {project.fullOverview}
               </p>
             </div>
           </div>
+
+          {/* System Architecture (when provided) */}
+          {project.architectureNotes && (
+            <div className="bg-[#EEEAE0] border border-[#DCDDD2] p-4 rounded-md">
+              <div className="font-mono text-xs uppercase font-semibold text-[#35483B] mb-1.5 flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5" />
+                <span>System Architecture</span>
+              </div>
+              <p className="text-xs text-[#292C27] leading-relaxed">
+                {project.architectureNotes}
+              </p>
+            </div>
+          )}
 
           {/* Key Features */}
           <div>

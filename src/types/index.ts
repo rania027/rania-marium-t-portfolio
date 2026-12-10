@@ -1,9 +1,16 @@
+export interface ProjectScreenshot {
+  title: string;
+  caption: string;
+  src: string;
+}
+
 export interface Project {
   id: string;
   number: string;
   title: string;
   shortTitle: string;
-  category: 'AI & ML' | 'Full-Stack' | 'Systems & Core';
+  category: 'AI & ML' | 'Full-Stack' | 'Systems & Core' | 'Full-Stack / AI & ML';
+  filterCategories?: Array<'AI & ML' | 'Full-Stack' | 'Systems & Core'>;
   subtitle: string;
   description: string;
   fullOverview: string;
@@ -13,6 +20,9 @@ export interface Project {
   architectureNotes?: string;
   metrics?: { label: string; value: string }[];
   tags: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+  screenshots?: ProjectScreenshot[];
 }
 
 export interface SkillItem {

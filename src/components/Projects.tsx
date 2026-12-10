@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
-import { ArrowUpRight, Sparkles, Terminal, Layers, Check } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Terminal, Code2 } from 'lucide-react';
 import { GeoVisionDemo } from './ProjectDemos/GeoVisionDemo';
 import { ResumeBuilderDemo } from './ProjectDemos/ResumeBuilderDemo';
 import { TrainTicketDemo } from './ProjectDemos/TrainTicketDemo';
 import { TravelHubDemo } from './ProjectDemos/TravelHubDemo';
 import { PortfolioSpecDemo } from './ProjectDemos/PortfolioSpecDemo';
+import { ScholarSyncDemo } from './ProjectDemos/ScholarSyncDemo';
 
 export const Projects: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState<'All' | 'AI & ML' | 'Full-Stack' | 'Systems & Core'>('All');
@@ -15,7 +16,11 @@ export const Projects: React.FC = () => {
 
   const filteredProjects = selectedFilter === 'All'
     ? PROJECTS
-    : PROJECTS.filter(p => p.category === selectedFilter);
+    : PROJECTS.filter(p =>
+        p.filterCategories
+          ? p.filterCategories.includes(selectedFilter)
+          : p.category === selectedFilter
+      );
 
   return (
     <section id="projects" className="scroll-mt-20 py-16 md:py-24 border-b border-[#DCDDD2]">
@@ -33,7 +38,7 @@ export const Projects: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#292C27] font-normal tracking-tight">
-              Five Featured Engineering Artifacts
+              Six Featured Engineering Artifacts
             </h2>
             <p className="text-sm text-[#70736A] mt-1 max-w-2xl font-sans">
               Rigorous software prototypes, predictive machine learning models, and relational database systems developed during undergraduate coursework at REVA University.
@@ -117,7 +122,7 @@ export const Projects: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Tech Stack Chips */}
+                      {/* Tech Stack Chips */}
                     <div className="pt-2">
                       <div className="text-[10px] font-mono uppercase text-[#70736A] mb-1.5 font-semibold">
                         Technical Frameworks &amp; Dialects
@@ -133,6 +138,35 @@ export const Projects: React.FC = () => {
                         ))}
                       </div>
                     </div>
+
+                    {/* External Action Links (when available) */}
+                    {(project.liveUrl || project.repoUrl) && (
+                      <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#35483B] hover:bg-[#27362C] text-[#F7F5EF] font-mono text-xs font-medium transition-colors"
+                          >
+                            <span>View Live Application</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-[#DCDDD2] bg-[#F7F5EF] hover:bg-[#E7E2D6] hover:border-[#A8B5A0] text-[#292C27] font-mono text-xs font-medium transition-colors"
+                          >
+                            <Code2 className="w-3.5 h-3.5 text-[#35483B]" />
+                            <span>View Source Code</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#70736A]" />
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Right Column: Live Interactive Demo Preview */}
@@ -144,7 +178,7 @@ export const Projects: React.FC = () => {
                           Interactive Preview Console
                         </span>
                         <span className="text-[10px] font-mono text-[#35483B]">
-                          Live Component
+                          {project.screenshots ? 'Screenshots Gallery' : 'Live Component'}
                         </span>
                       </div>
 
@@ -154,6 +188,7 @@ export const Projects: React.FC = () => {
                       {project.id === 'train-ticket-portal' && <TrainTicketDemo />}
                       {project.id === 'travel-exploration-hub' && <TravelHubDemo />}
                       {project.id === 'developer-portfolio' && <PortfolioSpecDemo />}
+                      {project.id === 'scholarsync' && <ScholarSyncDemo screenshots={project.screenshots} />}
                     </div>
 
                     {/* Metric Footer */}

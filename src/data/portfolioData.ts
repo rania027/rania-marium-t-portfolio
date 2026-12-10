@@ -185,6 +185,67 @@ export const PROJECTS: Project[] = [
       { label: 'Color Space', value: 'Ivory, Linen, Olive, Sage' }
     ],
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Editorial Design', 'Atelier Scholastica']
+  },
+  {
+    id: 'scholarsync',
+    number: '06',
+    title: 'ScholarSync',
+    shortTitle: 'ScholarSync',
+    category: 'Full-Stack / AI & ML',
+    filterCategories: ['Full-Stack', 'AI & ML'],
+    subtitle: 'Your Unified Academic Resource Ecosystem',
+    description: "An AI-powered academic resource platform designed to simplify how students discover, access, and manage learning materials. Combines a centralized academic resource library with intelligent PDF summarization powered by Google's Gemini API.",
+    fullOverview: 'Developed a full-stack academic resource management platform featuring secure authentication, role-based student and administrator access, subject-based resource discovery, PDF viewing and downloading, and bookmarking. Integrated a Gemini-powered summarization system using PyMuPDF for PDF text extraction and structured generation of academic notes, including overviews, important topics, key points, and definitions.',
+    problemStatement: 'Students frequently deal with scattered study notes, fragmented question papers, and lengthy academic PDFs that slow down subject discovery and focused exam revision.',
+    keyFeatures: [
+      'Secure authentication with role-based student and administrator access.',
+      'Centralized academic resource library with subject, semester, and resource-type discovery.',
+      'In-browser PDF viewing, downloading, and personal bookmarking for study materials.',
+      'AI Notes Summarizer combining PyMuPDF text extraction with Google Gemini API to generate structured overviews, important topics, key points, and definitions.',
+      'Dedicated Admin Panel for uploading, updating, and organizing academic PDFs.'
+    ],
+    techStack: [
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Python',
+      'FastAPI',
+      'Supabase',
+      'PostgreSQL',
+      'Google Gemini API',
+      'PyMuPDF'
+    ],
+    architectureNotes: 'React + Vite + Tailwind CSS frontend communicates with a Python FastAPI backend for PyMuPDF text extraction and Google Gemini API structured summarization, backed by Supabase authentication, file storage, and a PostgreSQL relational database.',
+    liveUrl: 'https://scholarsync-frontend-mauve.vercel.app/',
+    repoUrl: 'https://github.com/rania027/ScholarSync',
+    screenshots: [
+      {
+        title: 'Student Dashboard',
+        caption: 'Central student workspace displaying resource counts, quick search, and direct navigation.',
+        src: '/assets/aistudio/Screenshot_2026-12-10_103445_ad208fbe.png'
+      },
+      {
+        title: 'Explore Resources',
+        caption: 'Subject, semester, and category filters with direct PDF view, download, and bookmark controls.',
+        src: '/assets/aistudio/Screenshot_2026-12-10_103501_c346f007.png'
+      },
+      {
+        title: 'AI Notes Summarizer',
+        caption: 'Upload PDF notes or pick an existing ScholarSync document for Gemini-powered summarization.',
+        src: '/assets/aistudio/Screenshot_2026-12-10_103600_4179d9e0.png'
+      },
+      {
+        title: 'Resource Details / AI Summary Notes',
+        caption: 'Structured study output generated into Overview, Important Topics, Key Points, and Definitions.',
+        src: '/assets/aistudio/Screenshot_2026-12-10_103619_6415034a.png'
+      },
+      {
+        title: 'Admin Dashboard',
+        caption: 'Role-protected resource management table for uploading, editing, and organizing academic PDFs.',
+        src: '/assets/aistudio/Screenshot_2026-12-10_103635_02f0245b.png'
+      }
+    ],
+    tags: ['Full-Stack', 'AI & ML', 'React', 'FastAPI', 'Google Gemini API', 'PostgreSQL']
   }
 ];
 
